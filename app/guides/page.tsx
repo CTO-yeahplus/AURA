@@ -8,13 +8,14 @@ import { getLiveLooks } from "@/lib/liveLooks";
 import { getMergedGuides } from "@/lib/guidesDb";
 import { monthLabel, visibleArticles } from "@/lib/articles";
 import Link from "next/link";
+import { pageMeta } from "@/lib/pageMeta";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: "/guides",
   title: "스타일 가이드 — 홈피드 룩으로 푼 코디 공식",
   description:
     "AURA 홈피드의 룩으로 풀어 쓴 스타일 가이드. 캐주얼·스트릿·러블리·미니멀 코디 공식을 따라 하기 쉽게 정리하고, 아이템 구매처까지 연결했어요.",
-  alternates: { canonical: "/guides" },
-};
+});
 
 export const dynamic = "force-dynamic";
 

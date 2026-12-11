@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/pageMeta";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/disclosure" },
+export const metadata: Metadata = pageMeta({
+  path: "/disclosure",
   title: "제휴(어필리에이트) 고지",
-  description: "AURA의 제휴(어필리에이트) 링크 정책 및 광고 고지. Affiliate disclosure.",
-};
+  description:
+    "AURA의 제휴(어필리에이트) 링크 정책 및 광고 고지. Affiliate disclosure.",
+});
 
 export default function DisclosurePage() {
   return (

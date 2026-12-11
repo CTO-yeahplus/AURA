@@ -5,12 +5,14 @@ import { ScrollProgress } from "@/components/home/ScrollProgress";
 import { Reveal } from "@/components/Reveal";
 import { StoryCta, WordReveal } from "@/components/story/shared";
 import { storyLooks } from "@/lib/looks";
+import { pageMeta } from "@/lib/pageMeta";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/about" },
+export const metadata: Metadata = pageMeta({
+  path: "/about",
   title: "소개",
-  description: "AURA와 운영사 YEAHPLUS 소개. 패션·뷰티 OOTD 커뮤니티.",
-};
+  description:
+    "AURA와 운영사 YEAHPLUS 소개. 패션·뷰티 OOTD 커뮤니티.",
+});
 
 export default function AboutPage() {
   return (
