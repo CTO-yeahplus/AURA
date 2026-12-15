@@ -12,6 +12,11 @@ type LookLike = { title: string; caption: string; products: ProductLike[] };
 // 상품명 → 아이템 이름. 위에서부터 처음 맞는 것을 쓴다(순서가 중요):
 //   신발의 '부츠컷'·외투의 '니트 카라 패딩'처럼 다른 갈래 단어가 섞인 이름이 있어 외투 → 신발 → 원피스 → 하의 → 상의 순.
 const ITEM_WORDS: readonly [RegExp, string][] = [
+  // 외투 단어가 섞인 부츠는 외투보다 먼저 가른다(2026-12-15: 'SHEARLING LONG BOOTS'가 무스탕으로 잡히던 문제).
+  //   '롱 부츠컷 데님'(바지)이 롱부츠로 잡히지 않게 부츠컷을 그보다 앞에 둔다.
+  [/부츠컷|bootcut/i, "부츠컷 팬츠"],
+  [/롱\s*부츠|long\s*boots?/i, "롱부츠"],
+  [/양털\s*부츠|어그|(shearling|sheepskin)\s*(\w+\s*)?boots?/i, "양털부츠"],
   // 외투
   [/무스탕|shearling/i, "무스탕"],
   [/패딩|다운|puffer|\bdown\b|\bPD\b/i, "패딩"],
@@ -22,11 +27,7 @@ const ITEM_WORDS: readonly [RegExp, string][] = [
   [/자켓|재킷|jacket/i, "재킷"],
   [/점퍼|블루종|jumper/i, "점퍼"],
   [/베스트|조끼|\bvest\b/i, "베스트"],
-  // 하의 중 신발 단어가 섞이는 것
-  [/부츠컷|bootcut/i, "부츠컷 팬츠"],
   // 신발
-  [/양털\s*부츠|어그/, "양털부츠"],
-  [/롱\s*부츠/, "롱부츠"],
   [/앵클\s*부츠/, "앵클부츠"],
   [/부츠|\bboots?\b/i, "부츠"],
   [/로퍼|loafer/i, "로퍼"],
